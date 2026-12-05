@@ -1,17 +1,18 @@
 # Naveen Mogilipalem — Portfolio
 
-A responsive, single-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It has no build step, backend or paid dependency.
+Static portfolio site (HTML, CSS, vanilla JS). No build step, no dependencies. Works by opening `index.html` directly or via GitHub Pages.
 
-## Files
+## Structure
 
-- `index.html` — complete portfolio: profile, experience, projects, research, capabilities, education and contact
-- `assets/site.css` — responsive visual design
-- `assets/site.js` — mobile navigation, project filters and accessible project-detail dialogs
-- `assets/favicon.svg` — local favicon
+- `index.html` — homepage: positioning, proof metrics, selected work, experience, approach, learning, about, contact
+- `work/health-claims.html` — flagship concept case study (journey map, RICE, wireframes, AI eval plan, metric tree, interactive dashboard)
+- `work/procurement-pipeline.html` — built case study (EU TED procurement pipeline; numbers taken from that repo's README)
+- `work/eval-workbench.html` — AI evaluation concept case study (rubric, review-queue wireframe, release-gate dashboard)
+- `assets/site.css` — shared styles; `assets/case.css` — case study, wireframe and dashboard styles
+- `assets/charts.js` — small SVG chart helpers (line, bar, dumbbell) with tooltips and data-table fallback
+- `assets/site.js` — mobile navigation, footer year
 
 ## Preview locally
-
-Open `index.html` in a browser, or run a local server from this folder:
 
 ```bash
 python -m http.server 8000
@@ -19,26 +20,16 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Publish with GitHub Pages
+## Content rules
 
-1. Create a GitHub repository (for example, `naveen-portfolio`).
-2. Upload the **contents** of this folder to the repository root. `index.html` must be at the root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)`, then save.
-6. Wait for the deployment. GitHub Pages will show the public URL in the Pages settings.
+- Concept projects are labelled "Concept · Self-initiated"; dashboard data in them is labelled illustrative.
+- Employer work is summarised at résumé level only — no proprietary screens or data.
+- When concept assumptions are validated (e.g. real interviews), replace the persona/assumption text with findings.
 
-The `og:url` in `index.html` is a placeholder for a GitHub Pages address; update it if you publish under a different username or custom domain.
+## To do
 
-## Before publishing
-
-- Confirm that all dates, titles and descriptions match your preferred public CV.
-- The CV gives Vertafore as Dec 2021–Aug 2025, while your career history describes a progression from Implementation Engineer to Product Owner. The site uses the overall CV dates and describes the progression without inventing a transition date.
-- The online-payment adoption figure is presented as reported year-one adoption. The 2% fee / $10,000 per state calculation is not presented as realised revenue.
-- Deloitte's estimated click and form-conversion figures are not published as achieved outcomes because the CV marks them for verification.
-- Proposed project ideas are labelled as proposed. The procurement tracker is described as an independent project in progress; the site does not claim that planned multi-CPV features are already complete.
-- The public contact email is `naveenmogilipalem@gmail.com`. A phone number from the CV is intentionally not displayed on the public page.
-
-## Editing
-
-Edit text directly in `index.html`. Shared visual styles are in `assets/site.css`; interactions are in `assets/site.js`. Keep paths relative so the site works on GitHub Pages project URLs.
+- Add CV PDF to `assets/` and uncomment the "Download CV" button in `index.html`
+- Add a photo to the About section and an `og:image` for link previews
+- Add a screenshot of the procurement dashboard to `work/procurement-pipeline.html`
+- Add education dates
+- For EU applications: consider self-hosting fonts instead of Google Fonts (GDPR)

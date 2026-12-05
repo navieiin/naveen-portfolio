@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study · EU procurement data pipeline — Naveen Mogilipalem</title>
+<meta name="description" content="Built case study: a verifiable data pipeline for 1.7 million EU public procurement notices, with evidence-based defence classification.">
+<meta name="theme-color" content="#294b40">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline" id="top"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="../index.html"><span class="mark">NM</span><span>Naveen Mogilipalem</span></a>
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+  <nav class="navlinks" id="primary-navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#approach">Approach</a><a class="contact" href="../index.html#contact">Contact ↗</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<section class="case-hero">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>A verifiable pipeline for <em>1.7 million</em> EU procurement notices.</h1>
+  <p class="case-lede">"How much defence procurement is Europe doing?" sounds answerable from public tender data, but keyword searches miss notices, double-count others, and never tell you if your dataset is complete. I built a pipeline that collects every notice, proves completeness day by day, and classifies defence relevance with evidence you can audit.</p>
+  <div class="case-meta">
+    <div><b>Type</b><span>Built · independent, open source</span></div>
+    <div><b>My role</b><span>Product owner and builder (solo)</span></div>
+    <div><b>Stack</b><span>Python · TED Search API · DuckDB · Streamlit · unittest</span></div>
+    <div><b>Code</b><span><a href="https://github.com/navieiin/european-defence-procurement-tracker" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">GitHub repository ↗</a></span></div>
+  </div>
+  <div class="tldr">
+    <div><b>Notices collected</b><p style="font:600 26px var(--serif);color:var(--green)">1,699,275</p><p>All TED notices, 1 Jan 2025 – 27 Nov 2026</p></div>
+    <div><b>Completeness</b><p style="font:600 26px var(--serif);color:var(--green)">696 / 696</p><p>Days verified against TED's own totals</p></div>
+    <div><b>Classification</b><p style="font:600 26px var(--serif);color:var(--green)">5 tiers</p><p>Each decision stored with its evidence and rules version</p></div>
+    <div><b>Back-compatibility</b><p style="font:600 26px var(--serif);color:var(--green)">54,707</p><p>Notices from my earlier defence-only collection, all found again in the new one</p></div>
+  </div>
+</section>
+
+<div class="case-layout">
+<nav class="toc" aria-label="Case study sections">
+  <a href="#problem">1. Problem & users</a><a href="#decisions">2. Product decisions</a><a href="#architecture">3. Architecture</a><a href="#classification">4. Classification</a><a href="#reliability">5. Proving completeness</a><a href="#limits">6. Limits & roadmap</a><a href="#lessons">7. What it shows</a>
+</nav>
+<div>
+
+<section class="case-section" id="problem">
+  <div class="index">01 / Problem & users</div>
+  <h2>Public data isn't the same as usable data.</h2>
+  <p>TED (Tenders Electronic Daily) publishes EU public procurement notices, so the data is open. But a policy researcher who wants to study defence procurement runs into four problems:</p>
+  <div class="grid-2">
+    <div class="card"><div class="label">Coverage</div><h4>Keyword search misses and over-includes</h4><p>Defence terms appear in 24 languages; many military purchases never say "defence"; many notices that mention it aren't defence purchases.</p></div>
+    <div class="card"><div class="label">Trust</div><h4>No way to know if a dataset is complete</h4><p>API pages shift while you collect. Without reconciliation, gaps are invisible.</p></div>
+    <div class="card"><div class="label">Double counting</div><h4>One notice, many categories</h4><p>A notice can carry several CPV classification codes. Naive joins count it several times.</p></div>
+    <div class="card"><div class="label">Misreading</div><h4>Values look like spending but aren't</h4><p>Values are partial, in mixed currencies, and framework agreements inflate totals.</p></div>
+  </div>
+  <p><strong>Target users:</strong> policy researchers, journalists and analysts. Their job to be done: <em>"Give me a defensible count of defence-related procurement I can cite, and show me exactly why each notice is included."</em></p>
+</section>
+
+<section class="case-section" id="decisions">
+  <div class="index">02 / Product decisions & trade-offs</div>
+  <h2>The interesting part is what I chose to make hard.</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Decision</th><th>Alternative I rejected</th><th>Trade-off accepted</th></tr></thead>
+    <tbody>
+      <tr><td><b>Collect every notice; apply "defence" as a filter afterwards</b></td><td>Collect only defence notices (my first version)</td><td>~1.4 GB of storage and a ~4.5-hour backfill. In return, any sector can be analysed by CPV code without re-collecting.</td></tr>
+      <tr><td><b>A day counts as complete only when it reconciles</b> with TED's reported total</td><td>Trust that paging returned everything</td><td>Slower collection and retries. In return, every number has a completeness guarantee.</td></tr>
+      <tr><td><b>Append-only raw store, content-hashed</b></td><td>Overwrite notices on update</td><td>More complex storage. In return, full history without duplicates, and changes can be traced.</td></tr>
+      <tr><td><b>Evidence-based tiers</b> instead of a yes/no defence label</td><td>A single keyword or CPV filter</td><td>Harder to explain in one line. In return, users choose their own confidence threshold and can audit every inclusion.</td></tr>
+      <tr><td><b>Count distinct notices</b>, everywhere</td><td>Count CPV rows</td><td>More careful SQL. In return, no inflated totals.</td></tr>
+      <tr><td><b>Exclude business-register notices</b> (~330 "bri" forms) by default</td><td>Show everything TED returns</td><td>Departs from raw TED counts. In return, the counts mean procurement.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><b>Example from the decision log (28 Nov 2026):</b> police, gendarmerie and border-guard bodies with military status are classified as <em>security</em>, not <em>defence</em>. Ordinary police buyers are not flagged at all. Every rule change bumps a version stored on each row, so a result can always be traced to the rules that produced it.</div>
+</section>
+
+<section class="case-section" id="architecture">
+  <div class="index">03 / Architecture</div>
+  <h2>Five stages, one local database.</h2>
+  <div class="arch">
+    <div class="arch-node"><small>Source</small><b>TED Search API</b><p>Official API, queried one publication day at a time</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node"><small>Ingest</small><b>Collect + reconcile</b><p>Retries with backoff on 429/5xx; run log of totals, new, changed and unchanged notices</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node"><small>Store</small><b>raw_notices</b><p>Append-only JSON with content hash and run ID (DuckDB)</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node"><small>Transform</small><b>notices · notice_cpv</b><p>Latest version per notice; CPV hierarchy from the official 2008 reference</p></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node"><small>Classify → Explore</small><b>notice_defence → dashboard</b><p>Evidence columns + category; Streamlit dashboard reads it directly</p></div>
+  </div>
+  <p>The whole pipeline is a handful of commands (<code>ingest-backfill</code>, <code>transform</code>, <code>classify</code>, <code>update</code>) and can be safely interrupted: completed days are skipped. A scheduled task keeps it within hours of TED's daily publication. Offline unit tests cover ingestion, transformation and classification.</p>
+</section>
+
+<section class="case-section" id="classification">
+  <div class="index">04 / Evidence-based classification</div>
+  <h2>A ladder of confidence, not a single label.</h2>
+  <p>Each signal is stored in its own column. The first rule that applies sets the category, so users can choose how strict to be and see why each notice is included.</p>
+  <div class="ladder">
+    <div class="rung"><code>1_military</code><p>CPV code on an explicit military list (weapons, military vehicles, warships, military aircraft, military electronics and R&amp;D…)</p><div class="conf">Highest confidence<div class="bar"><i style="width:100%"></i></div></div></div>
+    <div class="rung"><code>2_defence_related</code><p>Defence buyer (ministries, armed forces and agencies, matched in many languages) or Directive 2009/81/EC</p><div class="conf">High<div class="bar"><i style="width:78%"></i></div></div></div>
+    <div class="rung"><code>3_security_dual_use</code><p>Security, police or emergency CPV codes, or security forces with military status</p><div class="conf">Needs review<div class="bar"><i style="width:50%"></i></div></div></div>
+    <div class="rung"><code>4_mentions_defence</code><p>Only evidence: TED full-text search finds defence terms in the notice</p><div class="conf">Needs review<div class="bar"><i style="width:28%"></i></div></div></div>
+    <div class="rung"><code>none</code><p>No evidence</p><div class="conf">—<div class="bar"><i style="width:0"></i></div></div></div>
+  </div>
+  <p class="note-small">The bars show the intended ordering of confidence, not measured precision. Measuring precision per tier is on the roadmap (§6).</p>
+</section>
+
+<section class="case-section" id="reliability">
+  <div class="index">05 / Proving completeness</div>
+  <h2>"Trust me" isn't a data-quality strategy.</h2>
+  <ul>
+    <li>A day is marked complete only if the number of <strong>unique publication numbers collected equals TED's <code>totalNoticeCount</code></strong>, and that total didn't change during paging.</li>
+    <li>Re-collected notices are stored again <strong>only if their content changed</strong> (content hash), so history is kept without duplicates.</li>
+    <li>The configuration has a <strong>collection signature</strong>: changing the query or fields automatically marks earlier days for re-collection, so mixed-definition data can't creep in.</li>
+    <li><strong>Result:</strong> 696 of 696 days complete from 1 Jan 2025 to 27 Nov 2026. My earlier, independent defence-only collection (54,707 notices) is fully contained in the new one, which cross-validates both.</li>
+  </ul>
+</section>
+
+<section class="case-section" id="limits">
+  <div class="index">06 / Known limits & roadmap</div>
+  <h2>Publishing the limits is part of the product.</h2>
+  <div class="grid-2">
+    <div class="card"><div class="label">Known limits (documented in the repo)</div><ul>
+      <li>Buyers are identified by name only, so one organisation can appear under several name variants</li>
+      <li>Values are partial and in mixed currencies, so they aren't total spending</li>
+      <li>Procedure descriptions aren't collected yet, so keyword rules can't see them</li>
+      <li>Tiers 3–4 are candidates for review, not established defence procurement</li>
+    </ul></div>
+    <div class="card"><div class="label">Roadmap · prioritised</div><ul>
+      <li><span class="pill now">Next</span> <b>Measure tier precision:</b> hand-label a random sample per tier so users get a measured confidence level, not just an asserted one</li>
+      <li><span class="pill next">Then</span> <b>Buyer entity resolution</b> to merge name variants</li>
+      <li><span class="pill next">Then</span> <b>Currency-normalised values</b> with framework-agreement flags</li>
+      <li><span class="pill later">Later</span> Hosted read-only demo for non-technical users</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="case-section" id="lessons">
+  <div class="index">07 / What it shows about how I work</div>
+  <h2>A product lens on a data problem.</h2>
+  <ul>
+    <li><strong>Start from the question the user needs to defend</strong>, not from the data I happen to have. That's why there's evidence on every row.</li>
+    <li><strong>Make trade-offs explicit and reversible:</strong> collecting everything costs storage but avoids rebuilding the pipeline every time the research question changes.</li>
+    <li><strong>Treat trust as a feature:</strong> completeness checks, rules versioning and published limits are what make the output citable.</li>
+    <li><strong>Evaluation is the next frontier:</strong> measuring classification precision per tier is the same discipline as evaluating an AI model. Define what "correct" means, sample, label, report by slice.</li>
+  </ul>
+</section>
+
+<div class="next-case"><span class="label" style="color:var(--muted)">Next case study</span><a href="eval-workbench.html">Acceptance testing for AI features →</a></div>
+</div>
+</div>
+</main>
+<footer class="wrap footer"><span>© <span id="year">2026</span> Naveen Mogilipalem</span><a href="../index.html#contact">Contact</a><a href="#top">Back to top ↑</a></footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/charts.js"></script>
+<script>Charts.bindToc();</script>
+</body></html>

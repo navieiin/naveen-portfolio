@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study · Cashless claim companion — Naveen Mogilipalem</title>
+<meta name="description" content="Product case study: making cashless health-insurance discharges in India trackable, with journey mapping, prioritisation, wireframes, metrics and an evaluated AI document pre-check.">
+<meta name="theme-color" content="#294b40">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline" id="top"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="../index.html"><span class="mark">NM</span><span>Naveen Mogilipalem</span></a>
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+  <nav class="navlinks" id="primary-navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#approach">Approach</a><a class="contact" href="../index.html#contact">Contact ↗</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<section class="case-hero">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Making cashless health-insurance discharges <em>trackable.</em></h1>
+  <p class="case-lede">At discharge, families can wait hours for the insurer's final approval with no idea where their claim is, while hospital desks lose time to back-and-forth over missing documents. I designed a claim companion for families, a discharge-file checklist for hospital desks, and an AI document pre-check with a full evaluation plan.</p>
+  <div class="case-meta">
+    <div><b>Type</b><span>Self-initiated concept + working prototype</span></div>
+    <div><b>My role</b><span>Product discovery, strategy, UX wireframes, metrics, AI spec</span></div>
+    <div><b>Platform</b><span>Family mobile app · hospital-desk web app · insurer ops console</span></div>
+    <div><b>Market</b><span>India · cashless health insurance</span></div>
+  </div>
+  <p class="disclosure">Concept project with a working prototype. The problem context comes from public sources. Personas and the pilot dashboard are illustrative. The AI pre-check evaluation in §7b is real, run on synthetic data.</p>
+  <div class="tldr">
+    <div><b>Problem</b><p>The final step of a cashless claim is a black box: families don't know the status, and incomplete discharge files trigger insurer queries that add hours.</p></div>
+    <div><b>Insight</b><p>Most of the delay is avoidable rework. If the file is right the first time and everyone can see the status, the wait shrinks.</p></div>
+    <div><b>Solution (MVP)</b><p>A shared claim timeline, a discharge-file checklist, and in-app query responses. AI pre-check follows, gated by evaluation.</p></div>
+    <div><b>North star</b><p>% of cashless discharges given final approval within 3 hours of the discharge request.</p></div>
+  </div>
+</section>
+
+<div class="case-layout">
+<nav class="toc" aria-label="Case study sections">
+  <a href="#problem">1. Problem</a><a href="#users">2. Users</a><a href="#assumptions">3. Assumptions</a><a href="#journey">4. Journey map</a><a href="#prioritise">5. Prioritisation</a><a href="#wireframes">6. Wireframes</a><a href="#ai">7. AI pre-check & eval</a><a href="#prototype">7b. Built & evaluated</a><a href="#metrics">8. Metrics</a><a href="#dashboard">9. Dashboard</a><a href="#rollout">10. Rollout & risks</a><a href="#reflection">11. Reflection</a>
+</nav>
+
+<div>
+<!-- 1 -->
+<section class="case-section" id="problem">
+  <div class="index">01 / Problem</div>
+  <h2>The longest part of a hospital stay can be the wait to leave.</h2>
+  <p>With cashless health insurance in India, the hospital's insurance desk sends a pre-authorisation request at admission and a final bill with the discharge file at the end. The insurer, often through a third-party administrator (TPA), reviews the file and approves the final amount. Only then can the patient leave without paying out of pocket.</p>
+  <p>IRDAI's 2024 Master Circular on health insurance requires insurers to decide final discharge authorisation within three hours of the hospital's request. That makes the wait a compliance issue as well as an experience problem. Three parties are involved, each with partial visibility:</p>
+  <ul>
+    <li><strong>Families</strong> see nothing between "discharge advised" and "you can go". They chase the desk, and some pay out of pocket to leave sooner.</li>
+    <li><strong>Hospital desks</strong> assemble files from many departments by hand. One missing signature or mismatched total triggers a query and restarts the clock.</li>
+    <li><strong>Claims teams</strong> work queues without early warning about which files are about to breach their time limit.</li>
+  </ul>
+  <p class="hmw">How might we make the final approval step visible to everyone and right the first time, so families can leave within three hours?</p>
+  <p class="note-small">Scope: cashless in-patient claims at network hospitals. Out of scope: reimbursement claims, claim rejection disputes and pricing.</p>
+</section>
+
+<!-- 2 -->
+<section class="case-section" id="users">
+  <div class="index">02 / Users & stakeholders</div>
+  <h2>Three users, one file, and nobody can see the whole picture.</h2>
+  <div class="grid-3">
+    <div class="card">
+      <div class="persona-top"><div class="avatar">P</div><div><div class="label">Primary · Family</div><h4>Priya, 34</h4></div></div>
+      <p>Daughter managing her father's discharge after knee surgery. Works full-time and is coordinating by phone.</p>
+      <ul><li>Needs: status, an expected time, and what (if anything) she must do</li><li>Fear: a surprise bill, or paying first and claiming later</li></ul>
+      <p class="quote">"I just want someone to tell me if it's 20 minutes or 4 hours."</p>
+    </div>
+    <div class="card">
+      <div class="persona-top"><div class="avatar">R</div><div><div class="label">Primary · Hospital desk</div><h4>Ravi, 29</h4></div></div>
+      <p>Insurance desk executive handling 15–25 discharges a day across several insurers, each with different portals and document rules.</p>
+      <ul><li>Needs: know the file is complete before sending it</li><li>Pain: queries arrive late, and families crowd the desk</li></ul>
+      <p class="quote">"Half my day is answering 'any update?'"</p>
+    </div>
+    <div class="card">
+      <div class="persona-top"><div class="avatar">A</div><div><div class="label">Secondary · Claims team</div><h4>Anita, 41</h4></div></div>
+      <p>Claims processor at a TPA. Reviews discharge files against policy terms under time-limit pressure.</p>
+      <ul><li>Needs: complete files, and early warning about files close to breaching the limit</li><li>Pain: rework from incomplete submissions</li></ul>
+      <p class="quote">"A clean file takes me minutes. A messy one takes the afternoon."</p>
+    </div>
+  </div>
+  <p class="note-small">Personas are hypotheses to validate in discovery, not research findings.</p>
+</section>
+
+<!-- 3 -->
+<section class="case-section" id="assumptions">
+  <div class="index">03 / Riskiest assumptions</div>
+  <h2>What has to be true, and how I'd test it cheaply.</h2>
+  <p>Before designing screens, I list the assumptions that would kill the idea if they're wrong, and match each to the cheapest test.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>Assumption</th><th>Risk</th><th>Test</th><th>Signal to proceed</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>Most delay comes from rework (queries), not insurer queue time</td><td>Value</td><td>Shadow 2 desks for 2 days; log every discharge timestamp and query reason</td><td>≥40% of slow discharges involve at least one query</td></tr>
+      <tr><td>A2</td><td>Desk staff will use a checklist if it saves time</td><td>Usability</td><td>Paper checklist pilot at 1 desk for 1 week</td><td>Still used on day 5; handling time not up</td></tr>
+      <tr><td>A3</td><td>Families value status more than speed alone</td><td>Value</td><td>10 family interviews + a fake-door "Get WhatsApp updates" link</td><td>≥30% opt-in at discharge</td></tr>
+      <tr><td>A4</td><td>Insurers/TPAs will share status events</td><td>Viability</td><td>3 conversations with TPA operations leads</td><td>1 partner willing to pilot with a status feed or portal export</td></tr>
+      <tr><td>A5</td><td>AI can reliably catch common file defects</td><td>Feasibility</td><td>Offline evaluation on 600 labelled files (<a href="#ai">see §7</a>)</td><td>Meets launch gates, especially false reassurance ≤2%</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section class="case-section" id="journey">
+  <div class="index">04 / Current-state journey map</div>
+  <h2>Where the experience breaks: between "discharge advised" and "you can go".</h2>
+  <p>The journey across both the family and the hospital desk shows the low point: stage 5, the final approval wait. That's where rework, uncertainty and the time limit all collide.</p>
+  <div class="journey" role="region" aria-label="Journey map, scrollable" tabindex="0">
+    <div class="journey-grid">
+      <div class="rowh">Stage</div><div class="stage">1 · Admission</div><div class="stage">2 · Pre-auth</div><div class="stage">3 · Treatment</div><div class="stage">4 · Discharge advised</div><div class="stage">5 · Final approval wait</div><div class="stage">6 · Leave & settle</div>
+      <div class="rowh">Family does</div><div>Shares policy card and ID at the desk</div><div>Waits; told "approved up to ₹X"</div><div>Focuses on the patient; unaware of extra costs</div><div>Told "1–2 hours for insurance"</div><div>Asks the desk repeatedly; calls the insurer helpline</div><div>Pays the non-covered amount and leaves</div>
+      <div class="rowh">Desk does</div><div>Raises pre-auth on the insurer portal</div><div>Tracks approval and replies to queries</div><div>Requests an enhancement if costs exceed the approved amount</div><div>Collects summary, bills and reports from departments</div><div>Answers the insurer's query and re-uploads</div><div>Closes the file; reconciles</div>
+      <div class="rowh">Pain points</div><div class="pain">Document requirements differ by insurer</div><div class="pain">Status lives in several portals</div><div class="pain">Family surprised by an enhancement</div><div class="pain">Files assembled by hand; easy to miss items</div><div class="pain">Query resets the clock; no visibility for the family</div><div class="pain">Non-covered amounts unexplained</div>
+      <div class="rowh">Feeling</div>
+      <div class="emo">
+        <svg viewBox="0 0 600 110" preserveAspectRatio="none" aria-label="Feeling curve: dips to its lowest point at stage 5">
+          <line x1="0" x2="600" y1="55" y2="55" stroke="#e1e3dd" stroke-dasharray="3 4"/>
+          <polyline points="50,48 150,30 250,45 350,58 450,96 550,62" fill="none" stroke="#294b40" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <div class="rowh">Opportunity</div><div class="opp">Per-insurer document list from day 1</div><div class="opp">One status timeline</div><div class="opp">Proactive enhancement alert</div><div class="opp">Discharge-file checklist + pre-check</div><div class="opp">Live status + expected time + query loop</div><div class="opp">Itemised explanation of non-covered amounts</div>
+    </div>
+  </div>
+  <p class="note-small">Scroll horizontally on small screens. The feeling curve dips lowest at stage 5.</p>
+</section>
+
+<!-- 5 -->
+<section class="case-section" id="prioritise">
+  <div class="index">05 / Prioritisation</div>
+  <h2>Six opportunities, and an MVP that deliberately skips the shiny one.</h2>
+  <p>I scored the opportunities with RICE (Reach × Impact × Confidence ÷ Effort). Reach is discharges per month in a pilot network of ~1,000 discharges, impact is on a 0.5–3 scale, and effort is in person-sprints.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Opportunity</th><th class="num">Reach</th><th class="num">Impact</th><th class="num">Conf.</th><th class="num">Effort</th><th class="num">RICE</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr class="pick"><td>Discharge-file checklist (desk)</td><td class="num">1,000</td><td class="num">2</td><td class="num">70%</td><td class="num">2</td><td class="num"><b>700</b></td><td><span class="pill now">MVP</span></td></tr>
+      <tr class="pick"><td>Live claim timeline + WhatsApp updates (family)</td><td class="num">1,000</td><td class="num">2</td><td class="num">80%</td><td class="num">3</td><td class="num"><b>533</b></td><td><span class="pill now">MVP</span></td></tr>
+      <tr><td>AI document pre-check before submission</td><td class="num">1,000</td><td class="num">3</td><td class="num">50%</td><td class="num">5</td><td class="num">300</td><td><span class="pill next">Next · behind eval gate</span></td></tr>
+      <tr class="pick"><td>In-app query response (upload missing doc)</td><td class="num">450</td><td class="num">2</td><td class="num">80%</td><td class="num">3</td><td class="num">240</td><td><span class="pill now">MVP</span></td></tr>
+      <tr><td>Time-limit risk console for claims teams</td><td class="num">1,000</td><td class="num">1</td><td class="num">70%</td><td class="num">4</td><td class="num">175</td><td><span class="pill next">Next</span></td></tr>
+      <tr><td>LLM chat assistant for families</td><td class="num">600</td><td class="num">1</td><td class="num">30%</td><td class="num">6</td><td class="num">30</td><td><span class="pill later">Later / cut</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Why the MVP isn't simply "top three by score"</h3>
+  <ul>
+    <li><strong>The AI pre-check has the highest impact but the lowest confidence.</strong> I'd run the offline evaluation in parallel with the MVP and only ship it once it passes the launch gates. Telling a desk a file is "ready" when it isn't is worse than having no AI at all.</li>
+    <li><strong>Query response ships in the MVP despite a lower score</strong> because it closes the loop. Without it, the timeline shows "query raised" and then nothing, which makes the experience worse.</li>
+    <li><strong>The chat assistant is cut.</strong> Families want a status and an expected time, not a conversation. An LLM answering coverage questions would also add regulatory and liability risk for little gain.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section class="case-section" id="wireframes">
+  <div class="index">06 / Wireframes</div>
+  <h2>Low-fidelity flows for the MVP.</h2>
+  <p>Deliberately grey and boxy: at this stage the decisions are about information and flow, not visual polish. The numbered callouts explain each decision.</p>
+
+  <h3>Family app: knowing where things stand</h3>
+  <div class="wf-row">
+    <div class="wf-item">
+      <div class="phone">
+        <span class="callout-n" style="right:-10px;top:58px">1</span>
+        <span class="callout-n" style="right:-10px;top:250px">2</span>
+        <span class="callout-n" style="right:-10px;top:358px">3</span>
+        <div class="wf-top">Dad's claim <small>City Hospital · Star-tier</small></div>
+        <ul class="wf-tl">
+          <li class="done"><div>Admitted<span>Mon 9:10 am</span></div></li>
+          <li class="done"><div>Pre-auth approved · ₹1,20,000<span>Mon 10:02 am</span></div></li>
+          <li class="done"><div>Discharge advised<span>Thu 11:05 am</span></div></li>
+          <li class="now"><div><b>Insurer reviewing final bill</b><span>Started 11:48 am</span></div></li>
+          <li><div>Approved: you can leave<span>Expected by ~2:00 pm</span></div></li>
+        </ul>
+        <div class="wf-box ok"><b>No action needed from you.</b><div class="wf-muted">The hospital sent the complete file. We'll message you as soon as it's approved.</div></div>
+        <div class="wf-box"><div class="wf-muted">Estimated amount you pay</div><b>₹3,450</b><div class="wf-muted">Non-medical items · see breakdown ›</div></div>
+        <span class="wf-btn fill">Get updates on WhatsApp</span>
+      </div>
+      <div class="wf-cap"><b>Screen A · Claim timeline</b>One timeline replaces "ask the desk".</div>
+      <ol class="anno"><li>Show the stage and its timestamp, so "how long has it been?" answers itself.</li><li>Explicitly say whether any action is needed. Uncertainty is the core pain.</li><li>WhatsApp, not app notifications: families won't install an app for a one-time event. The app view opens from a link.</li></ol>
+    </div>
+
+    <div class="wf-item">
+      <div class="phone">
+        <span class="callout-n" style="right:-10px;top:60px">4</span>
+        <span class="callout-n" style="right:-10px;top:180px">5</span>
+        <div class="wf-top">Dad's claim <small>Update 12:31 pm</small></div>
+        <div class="wf-box alert"><b>The insurer needs 1 more document</b><div class="wf-muted">The hospital desk is handling this. The clock pauses until it's sent.</div></div>
+        <div class="wf-box"><b>Investigation reports (blood tests)</b><div class="wf-muted">Why: the insurer checks that tests billed match tests performed.</div><div class="wf-line m"></div></div>
+        <div class="wf-box"><div class="wf-muted">Status</div><b>Desk uploading · 12:40 pm</b><div class="wf-progress"><i style="width:60%"></i></div></div>
+        <span class="wf-btn">Message the desk</span>
+        <span class="wf-btn">Call insurer helpline</span>
+      </div>
+      <div class="wf-cap"><b>Screen B · Query raised</b>Bad news, explained plainly.</div>
+      <ol class="anno" start="4" style="counter-reset:a 3"><li>Name who owns the next step. Families shouldn't think they have to act when the desk does.</li><li>Explain in plain language why the insurer is asking. It builds trust and cuts calls to the desk.</li></ol>
+    </div>
+  </div>
+
+  <h3>Hospital desk: getting the file right first time</h3>
+  <div class="wf-row">
+    <div class="wf-item">
+      <div class="phone">
+        <span class="callout-n" style="right:-10px;top:84px">6</span>
+        <span class="callout-n" style="right:-10px;top:200px">7</span>
+        <span class="callout-n" style="right:-10px;top:380px">8</span>
+        <div class="wf-top">Discharge file <small>Bed 214 · Insurer X rules</small></div>
+        <div class="wf-muted">3 of 5 ready</div><div class="wf-progress"><i style="width:60%"></i></div>
+        <div class="wf-chk">Discharge summary (signed)<span class="wf-ico ok">✓ OK</span></div>
+        <div class="wf-chk">Final itemised bill<span class="wf-ico warn">! Check</span></div>
+        <div class="wf-box alert" style="margin:4px 0 6px"><div class="wf-muted">Bill total ₹1,48,300 ≠ summary ₹1,46,800. Re-export the final bill?</div></div>
+        <div class="wf-chk">Investigation reports<span class="wf-ico todo">Missing</span></div>
+        <div class="wf-chk">ID + policy card<span class="wf-ico ok">✓ OK</span></div>
+        <div class="wf-chk">Pre-auth approval letter<span class="wf-ico ok">✓ OK</span></div>
+        <span class="wf-btn">Submit anyway (add reason)</span>
+        <span class="wf-btn fill">Fix 2 items to submit</span>
+      </div>
+      <div class="wf-cap"><b>Screen C · Discharge-file checklist</b>MVP is rules only; AI pre-check adds the "Check" flags later.</div>
+      <ol class="anno" start="6" style="counter-reset:a 5"><li>The checklist comes from each insurer's own document rules. Desks juggle several insurers.</li><li>Flags say what's wrong and what to do, not just "error".</li><li>The desk can always override, with a reason. The tool advises; people decide. Override reasons also become training data.</li></ol>
+    </div>
+    <div class="wf-item" style="width:auto;flex:1;min-width:280px">
+      <div class="card" style="height:100%">
+        <div class="label">Design decisions & trade-offs</div>
+        <h4>What I chose not to build</h4>
+        <ul>
+          <li><strong>No auto-submit.</strong> Submitting stays a deliberate desk action. It keeps accountability clear and reduces the risk of an AI false negative.</li>
+          <li><strong>No exact countdown for families.</strong> Showing "Expected by ~2:00 pm" as a range is honest. A precise timer that overruns destroys trust.</li>
+          <li><strong>No family uploads in the MVP.</strong> The desk owns the file. Two people uploading would create duplicates and confusion.</li>
+          <li><strong>Desk-first rollout.</strong> If the desk doesn't adopt the checklist, the family timeline has nothing reliable to show.</li>
+        </ul>
+        <h4 style="margin-top:16px">Accessibility & inclusion</h4>
+        <ul><li>WhatsApp messages in English, Hindi and the regional language</li><li>Plain-language status, no insurer jargon</li><li>Works on low-end Android with poor connectivity</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>Claims team: time-limit risk console (Next)</h3>
+  <div class="desk" aria-label="Wireframe of the claims team console">
+    <div class="desk-bar"><i></i><i></i><i></i><span>ops.claims-console / discharge-queue</span></div>
+    <div class="desk-body">
+      <div class="desk-side"><div class="on">Discharge queue</div><div>Pre-auth queue</div><div>Queries sent</div><div>Hospitals</div><div>Reports</div></div>
+      <div class="desk-main">
+        <div class="desk-kpis"><div><b>38</b><span>In queue</span></div><div><b>6</b><span>At risk (&lt;45 min left)</span></div><div><b>1</b><span>Over 3-hr limit</span></div><div><b>2h 04m</b><span>Median today</span></div></div>
+        <table>
+          <thead><tr><th>Claim</th><th>Hospital</th><th>Time left</th><th>Pre-check</th><th>Amount</th><th>Assignee</th></tr></thead>
+          <tbody>
+            <tr><td>HX-2291</td><td>City Hospital</td><td><span class="sla breach">Over · 3h 12m</span></td><td>2 flags</td><td>₹1,48,300</td><td>Unassigned</td></tr>
+            <tr><td>HX-2304</td><td>Lakeview</td><td><span class="sla risk">0h 31m</span></td><td>Clean</td><td>₹62,900</td><td>Anita</td></tr>
+            <tr><td>HX-2310</td><td>City Hospital</td><td><span class="sla risk">0h 42m</span></td><td>1 flag</td><td>₹2,10,450</td><td>Unassigned</td></tr>
+            <tr><td>HX-2318</td><td>Sunrise</td><td><span class="sla ok">1h 55m</span></td><td>Clean</td><td>₹38,200</td><td>Vikram</td></tr>
+          </tbody>
+        </table>
+        <p class="wf-muted" style="margin-top:10px">Sorted by time left, not arrival order. Clean files are fast-tracked: reviewers see the pre-check result before opening the file.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="case-section" id="ai">
+  <div class="index">07 / AI document pre-check · spec & evaluation</div>
+  <h2>An AI feature is only as good as its evaluation plan.</h2>
+  <p><strong>What it does:</strong> reads the documents in a discharge file, identifies each document's type, checks required fields (patient name, policy number, dates, signatures), and cross-checks totals across documents. It flags issues to the desk <em>before</em> submission.</p>
+  <p><strong>What it never does:</strong> approve or reject claims, judge medical necessity, or show AI output to families as a decision.</p>
+
+  <h3>Not all errors cost the same</h3>
+  <div class="grid-2">
+    <div class="card"><div class="label">False alarm · lower cost</div><h4>Flags a file that was fine</h4><p>The desk spends about a minute checking and overrides. That's annoying, and if it happens too often people stop trusting the flags (alert fatigue). Watched through the override rate.</p></div>
+    <div class="card" style="border-color:#e3c6b6"><div class="label">False reassurance · high cost</div><h4>Says "ready" when it isn't</h4><p>The insurer raises a query, the clock restarts, the family waits longer, and the desk stops trusting the tool. <strong>This is the metric that gates launch.</strong></p></div>
+  </div>
+  <p>So the system is tuned for <strong>recall on defects</strong>: it should catch nearly everything, and accept some false alarms as the price.</p>
+
+  <h3>Evaluation rubric & launch gates</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Check</th><th>Correct behaviour</th><th>Metric</th><th>Launch gate</th></tr></thead>
+    <tbody>
+      <tr><td>Document type</td><td>Identifies summary / bill / report / ID correctly</td><td>Accuracy</td><td>≥ 95%</td></tr>
+      <tr><td>Missing required document</td><td>Flags every document the insurer's rules require</td><td>Recall</td><td>≥ 97%</td></tr>
+      <tr><td>Amount mismatch</td><td>Flags totals that differ by more than ₹100 across documents</td><td>Recall / precision</td><td>≥ 95% / ≥ 85%</td></tr>
+      <tr><td>Name or policy mismatch</td><td>Flags identity fields that disagree across documents</td><td>Recall</td><td>≥ 95%</td></tr>
+      <tr><td>Unreadable scan</td><td>Asks for a re-scan instead of guessing</td><td>Recall</td><td>≥ 90%</td></tr>
+      <tr><td><b>False reassurance (overall)</b></td><td>Files marked "ready" that the insurer later queried for a checkable reason</td><td>Rate</td><td><b>≤ 2%</b></td></tr>
+      <tr><td>Override rate (alert fatigue)</td><td>Flags the desk dismisses as wrong</td><td>Rate</td><td>≤ 25%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>How I'd run the evaluation</h3>
+  <ol>
+    <li><strong>Build a test set:</strong> 600 de-identified or synthetic discharge files, stratified by hospital, insurer, document type, scan quality and language (English, Hindi, Telugu).</li>
+    <li><strong>Label with experts:</strong> two claims processors label each file independently. Only trust the labels once agreement is strong (Cohen's κ ≥ 0.7), and resolve disagreements by discussion.</li>
+    <li><strong>Report by slice, not just on average:</strong> 96% overall can hide 80% on poor phone scans from one hospital. Each slice must pass the gate.</li>
+    <li><strong>Shadow mode for 2 weeks:</strong> the model runs on live files but isn't shown to anyone. Compare its flags with the insurer's actual queries.</li>
+    <li><strong>Beta at one hospital,</strong> then expand. After that, review a weekly sample of 50 files and monitor for drift as scan quality and insurer rules change.</li>
+  </ol>
+
+  <h3>Governance built in</h3>
+  <ul>
+    <li><strong>Consent and data minimisation</strong> under India's DPDP Act 2023: process only the fields the checks need, and set retention limits.</li>
+    <li><strong>Audit trail:</strong> log every flag, override and override reason, so decisions can be reviewed.</li>
+    <li><strong>A human always decides:</strong> the AI advises the desk and the insurer decides the claim. This is stated in the UI, not just in the policy.</li>
+  </ul>
+  <div class="callout"><b>Why this matters to me:</b> at Deloitte I defined acceptance criteria for AI-generated alt text. The hardest question wasn't "does it work?" but "how good is good enough, for which cases, and who checks?" This section is my answer to that question for a different domain. I explore it further in the <a href="eval-workbench.html" style="text-decoration:underline">eval workbench case study</a>.</div>
+</section>
+
+
+<!-- 7b -->
+<section class="case-section" id="prototype">
+  <div class="index">07b / Built & evaluated</div>
+  <h2>I built the pre-check and ran it against my own gates.</h2>
+  <p>A spec is a claim. So I built a working prototype and tested it against the launch gates above, which were written <em>before</em> any results existed. Everything runs locally: synthetic discharge files with seeded defects, three hospital formats (one never seen during design), and simulated OCR noise. <a href="https://github.com/navieiin/claim-precheck-eval" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Code and full results on GitHub ↗</a></p>
+  <div class="grid-3">
+    <div class="card"><div class="label">Rules v1</div><h4>What teams ship first</h4><p>Exact labels and exact comparisons. <strong>Fail-open:</strong> if it can't find a field, it skips the check.</p></div>
+    <div class="card"><div class="label">Robust v2</div><h4>ML + fail-closed</h4><p>Locally trained document classifier, fuzzy matching, OCR-aware rules. If it can't read a field, it asks for a re-scan.</p></div>
+    <div class="card"><div class="label">Robust v2.1</div><h4>+ hospital onboarding</h4><p>v2, plus the unseen hospital's label wording added as configuration. <strong>No retraining.</strong></p></div>
+  </div>
+
+  <div class="viz-root">
+    <div class="dash-head"><div><h3>Launch gates · held-out test set</h3><p>Real results on synthetic data · 600 files · 304 with seeded defects · 95% intervals in the repo</p></div></div>
+    <div class="table-wrap" style="margin:0;border:0">
+      <table>
+        <thead><tr><th>Gate</th><th>Threshold</th><th>Rules v1</th><th>Robust v2</th><th>Robust v2.1</th></tr></thead>
+        <tbody>
+          <tr><td><b>False reassurance</b> (marked "ready" but defective)</td><td>≤ 2%</td><td><span class="badge fail">9.1%</span></td><td><span class="badge pass">0.0%</span></td><td><span class="badge pass">0.5%</span></td></tr>
+          <tr><td>Override rate (flags that were wrong)</td><td>≤ 25%</td><td><span class="badge fail">45.1%</span></td><td><span class="badge fail">32.6%</span></td><td><span class="badge pass">22.7%</span></td></tr>
+          <tr><td>Document type accuracy</td><td>≥ 95%</td><td><span class="badge fail">75.4%</span></td><td><span class="badge pass">100%</span></td><td><span class="badge pass">100%</span></td></tr>
+          <tr><td>Missing document recall</td><td>≥ 97%</td><td><span class="badge pass">100%</span></td><td><span class="badge pass">100%</span></td><td><span class="badge pass">100%</span></td></tr>
+          <tr><td>Amount mismatch recall</td><td>≥ 95%</td><td><span class="badge fail">41.2%</span></td><td><span class="badge fail">60.3%</span></td><td><span class="badge pass">98.5%</span></td></tr>
+          <tr><td>Amount mismatch precision</td><td>≥ 85%</td><td><span class="badge fail">22.4%</span></td><td><span class="badge fail">63.1%</span></td><td><span class="badge fail">64.4%</span></td></tr>
+          <tr><td>Name mismatch recall</td><td>≥ 95%</td><td><span class="badge fail">44.3%</span></td><td><span class="badge fail">59.1%</span></td><td><span class="badge fail">93.2%</span></td></tr>
+          <tr><td>Policy mismatch recall</td><td>≥ 95%</td><td><span class="badge fail">52.9%</span></td><td><span class="badge fail">61.4%</span></td><td><span class="badge fail">88.6%</span></td></tr>
+          <tr><td><b>Gates passed</b></td><td></td><td><b>1 / 8</b></td><td><b>3 / 8</b></td><td><b>5 / 8</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="charts" style="margin-top:18px">
+      <div class="chart">
+        <h4>Clean files wrongly flagged</h4>
+        <div class="sub">% of defect-free files the desk would have to check by hand. Lower is better.</div>
+        <div id="proto-bar" data-title="Clean files wrongly flagged by system"></div>
+      </div>
+      <div class="chart">
+        <h4>Where v2.1 still struggles</h4>
+        <div class="sub">Clean files flagged by Robust v2.1, by OCR noise level</div>
+        <div id="proto-noise" data-title="Robust v2.1 clean files flagged by noise level"></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>What the evaluation changed in the product</h3>
+  <ul>
+    <li><strong>The rules baseline is dangerous, not just inaccurate.</strong> 5 of the 55 files it called "ready" were defective, every one because a check was silently skipped. An average accuracy figure would never show this. The false-reassurance gate does.</li>
+    <li><strong>Fail-closed fixed safety but broke usefulness.</strong> v2 never wrongly said "ready", but it flagged half of all clean files and every file from the unseen hospital. Desks would learn to ignore it.</li>
+    <li><strong>The biggest gain came from a product step, not a better model.</strong> Configuring the new hospital's wording took the system from 3 to 5 gates. → <em>Per-hospital onboarding becomes a required step in the rollout plan.</em></li>
+    <li><strong>Bad scans are the remaining problem</strong> (72% of clean heavy-noise files flagged). → <em>Add a scan-quality check at capture, in the desk app, before anything reaches the model.</em></li>
+    <li><strong>It found a bug in my own design.</strong> OCR dropped a colon on one lab report's name line, so v2.1 skipped that document and a different patient's name got through. It was fail-closed for the summary but fail-open everywhere else. → <em>Every document's identity fields become required.</em></li>
+  </ul>
+  <div class="callout"><b>Release decision: v2.1 does not ship.</b> Three gates still fail. Next comes shadow mode after the three fixes above, with this evaluation re-run as the gate. <b>Limits:</b> synthetic data and simulated OCR test the method and the design choices, not real-world accuracy, and I wrote both the generator and the checkers. The repo README sets these out.</div>
+</section>
+
+<!-- 8 -->
+<section class="case-section" id="metrics">
+  <div class="index">08 / Metrics</div>
+  <h2>One north star, three levers, four guardrails.</h2>
+  <div class="tree">
+    <div class="tree-ns"><small>North-star metric</small><b>% of cashless discharges given final approval within 3 hours of the discharge request</b></div>
+    <div class="tree-stem"></div>
+    <div class="tree-row">
+      <div class="tree-node"><small>Lever 1 · Quality</small><b>First-time-right files</b><ul><li>% files with no insurer query</li><li>Checklist completion rate</li><li>Pre-check adoption (Next)</li></ul></div>
+      <div class="tree-node"><small>Lever 2 · Rework speed</small><b>Query turnaround</b><ul><li>Median minutes from query to response</li><li>% queries answered in-app</li></ul></div>
+      <div class="tree-node"><small>Lever 3 · Queue</small><b>Insurer review time</b><ul><li>Median time in queue</li><li>% at-risk alerts acted on</li></ul></div>
+    </div>
+    <div class="guardrails"><small>Guardrails · must not get worse</small><div><span>AI false reassurance ≤ 2%</span><span>Desk handling time per file +10% max</span><span>Family WhatsApp opt-outs</span><span>Privacy incidents = 0</span></div></div>
+  </div>
+  <p>Family satisfaction (a one-tap post-discharge rating) is tracked as an <strong>outcome check</strong>, not the north star. It lags, and it's influenced by things outside our control, such as medical outcomes.</p>
+</section>
+
+<!-- 9 -->
+<section class="case-section" id="dashboard">
+  <div class="index">09 / Pilot dashboard</div>
+  <h2>What I'd look at every Monday during the pilot.</h2>
+  <p>An interactive mock-up of the pilot dashboard with <strong>illustrative data</strong>: a 12-week pilot across three hospitals, with the MVP launched in week 5. Filter by hospital and hover the charts for values.</p>
+
+  <div class="viz-root" id="claims-dash">
+    <div class="dash-head">
+      <div><h3>Cashless discharge pilot</h3><p>Illustrative data · 12 weeks · MVP launched week 5</p></div>
+      <div class="filters" role="group" aria-label="Filter by hospital">
+        <button class="seg" data-h="all" aria-pressed="true">All hospitals</button><button class="seg" data-h="A" aria-pressed="false">City</button><button class="seg" data-h="B" aria-pressed="false">Lakeview</button><button class="seg" data-h="C" aria-pressed="false">Sunrise</button>
+      </div>
+    </div>
+    <div class="tiles" id="claims-tiles"></div>
+    <div class="charts">
+      <div class="chart">
+        <h4>Median time to final approval</h4>
+        <div class="sub">Minutes from discharge request, by week</div>
+        <div class="legend"><span><i class="line" style="background:var(--series-1)"></i>Median approval time</span><span><i class="dash"></i>3-hour limit</span></div>
+        <div id="claims-line" data-title="Median time to final approval by week"></div>
+      </div>
+      <div class="chart">
+        <h4>Why insurers raised queries</h4>
+        <div class="sub">Count of queries, weeks 1–12</div>
+        <div id="claims-bar" data-title="Insurer queries by reason"></div>
+      </div>
+    </div>
+    <button class="table-toggle" aria-expanded="false" aria-controls="claims-table">Show data table</button>
+    <div class="data-table table-wrap" id="claims-table"></div>
+  </div>
+  <h3>What this (illustrative) data would tell me</h3>
+  <ul>
+    <li>Approval time drops below the 3-hour limit after launch, but <strong>Lakeview is lagging</strong> and is the only hospital breaching the false-reassurance guardrail. I'd look at its scan quality before expanding the AI beta there.</li>
+    <li><strong>Unsigned or missing discharge summaries are the top query reason.</strong> That's a clinical-workflow problem, so the fix is a doctor sign-off nudge, not more desk tooling. It would go into the next sprint's discovery.</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section class="case-section" id="rollout">
+  <div class="index">10 / Rollout, business model & risks</div>
+  <h2>Who pays, how it launches, and what could go wrong.</h2>
+  <div class="grid-3">
+    <div class="card"><div class="label">Phase 0 · 3 weeks</div><h4>Discover</h4><p>Shadow 2 hospital desks, interview 10 families and 3 TPA claims leads. Validate A1–A4. Gather 600 files for the evaluation set.</p></div>
+    <div class="card"><div class="label">Phase 1 · 8 weeks</div><h4>MVP pilot</h4><p>One hospital network, one insurer/TPA partner. Checklist, timeline and query loop. AI pre-check runs in shadow mode.</p></div>
+    <div class="card"><div class="label">Phase 2 · if gates pass</div><h4>Scale</h4><p>AI pre-check beta at the best-performing hospital, then the claims console, then a second insurer.</p></div>
+  </div>
+  <p><strong>Business model:</strong> B2B SaaS sold to hospitals, which gain faster bed turnover and fewer families crowding the desk, and to insurers/TPAs, which get fewer queries and evidence of meeting the 3-hour limit. Families never pay.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>Insurer/TPA systems don't expose status events</td><td>High</td><td>Start with desk-entered status (the desk already knows it), then integrate partner by partner</td></tr>
+      <tr><td>The checklist adds work and desks abandon it</td><td>Medium</td><td>Treat desk handling time as a guardrail; pre-fill from the hospital information system where possible</td></tr>
+      <tr><td>AI false reassurance damages trust</td><td>Medium</td><td>Evaluation gates, shadow mode, advisory-only UI, human override</td></tr>
+      <tr><td>Health data protection</td><td>Medium</td><td>DPDP consent flows, data minimisation, audit logs, no family-side AI output</td></tr>
+      <tr><td>The estimated time is wrong and families lose trust</td><td>Medium</td><td>Show ranges and refresh on each event; measure prediction error</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 11 -->
+<section class="case-section" id="reflection">
+  <div class="index">11 / Reflection</div>
+  <h2>What I'd do differently, and what I learned.</h2>
+  <ul>
+    <li><strong>Assumption A1 could kill this project.</strong> If insurer queue time dominates rather than rework, the right product is the claims console, not the checklist. That's why discovery comes before any build.</li>
+    <li><strong>It's the same pattern as my Vertafore payments work:</strong> a process spread across organisations, where visibility and a "right first time" submission matter more than clever features. Adoption came from making the operational side (the state teams) better off, not just the end user.</li>
+    <li><strong>AI is a lever here, not the product.</strong> The MVP works without it, and AI is added only once evaluation shows it helps.</li>
+  </ul>
+</section>
+
+<div class="next-case"><span class="label" style="color:var(--muted)">Next case study</span><a href="procurement-pipeline.html">A verifiable pipeline for 1.7M procurement notices →</a></div>
+</div>
+</div>
+</main>
+<footer class="wrap footer"><span>© <span id="year">2026</span> Naveen Mogilipalem</span><a href="../index.html#contact">Contact</a><a href="#top">Back to top ↑</a></footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/charts.js"></script>
+<script>
+(() => {
+  const weeks = Array.from({ length: 12 }, (_, i) => 'W' + (i + 1));
+  const D = {
+    all: { name: 'All hospitals', line: [248,262,255,240,221,198,184,171,163,158,152,149], discharges: 1284, w3: [71,38], ftr: [64,41], fr: 1.8,
+           q: [142,97,61,54,23] },
+    A:   { name: 'City', line: [230,244,236,228,205,182,170,160,151,146,141,138], discharges: 402, w3: [78,44], ftr: [69,45], fr: 1.5, q: [41,28,17,15,7] },
+    B:   { name: 'Lakeview', line: [262,275,270,251,236,214,199,183,176,170,163,160], discharges: 497, w3: [63,31], ftr: [58,37], fr: 2.3, q: [62,42,27,24,10] },
+    C:   { name: 'Sunrise', line: [255,268,259,243,224,200,185,172,164,160,154,151], discharges: 385, w3: [72,40], ftr: [66,42], fr: 1.7, q: [39,27,17,15,6] }
+  };
+  const reasons = ['Discharge summary missing or unsigned', 'Itemised bill mismatch', 'Name or policy mismatch', 'Missing investigation reports', 'Other'];
+  const short = ['Summary missing/unsigned', 'Bill mismatch', 'Name/policy mismatch', 'Missing test reports', 'Other'];
+  const fmtMin = v => { v = Math.round(v); return Math.floor(v / 60) + 'h ' + String(v % 60).padStart(2, '0') + 'm'; };
+
+  function render(h) {
+    const d = D[h];
+    document.getElementById('claims-tiles').innerHTML = `
+      <div class="tile"><div class="t-label">Cashless discharges</div><div class="t-value">${d.discharges.toLocaleString('en-IN')}</div><div class="t-delta">Weeks 1–12</div></div>
+      <div class="tile"><div class="t-label">Approved within 3 hours</div><div class="t-value">${d.w3[0]}%</div><div class="t-delta good">▲ ${d.w3[0] - d.w3[1]} pts vs pre-launch (${d.w3[1]}%)</div></div>
+      <div class="tile"><div class="t-label">First-time-right files</div><div class="t-value">${d.ftr[0]}%</div><div class="t-delta good">▲ ${d.ftr[0] - d.ftr[1]} pts vs pre-launch (${d.ftr[1]}%)</div></div>
+      <div class="tile"><div class="t-label">AI false reassurance (shadow)</div><div class="t-value">${d.fr}%</div><div class="t-delta">${d.fr > 2 ? '<span class="badge fail">Over 2% guardrail</span>' : '<span class="badge pass">Within 2% guardrail</span>'}</div></div>`;
+    Charts.lineChart(document.getElementById('claims-line'), {
+      labels: weeks, yMax: 300, yFmt: v => Math.round(v),
+      series: [
+        { name: 'Median approval time (min)', color: 'var(--series-1)', values: d.line },
+        { name: '3-hour limit (min)', color: 'var(--series-muted)', values: weeks.map(() => 180), dashed: true }
+      ],
+      marker: { index: 4, label: 'MVP launch' }
+    });
+    Charts.hbarChart(document.getElementById('claims-bar'), {
+      rows: reasons.map((r, i) => ({ label: short[i], value: d.q[i], note: r })),
+      color: 'var(--series-1)', fmt: v => v
+    });
+    document.getElementById('claims-table').innerHTML =
+      `<table><thead><tr><th>Week</th><th class="num">Median approval (min)</th><th class="num">vs 3-hr limit</th></tr></thead><tbody>` +
+      d.line.map((v, i) => `<tr><td>${weeks[i]}</td><td class="num">${v} (${fmtMin(v)})</td><td class="num">${v <= 180 ? 'Within' : '+' + (v - 180) + ' min'}</td></tr>`).join('') +
+      `</tbody></table><table><thead><tr><th>Query reason</th><th class="num">Count</th></tr></thead><tbody>` +
+      reasons.map((r, i) => `<tr><td>${r}</td><td class="num">${d.q[i]}</td></tr>`).join('') + `</tbody></table>`;
+  }
+  document.querySelectorAll('#claims-dash .seg').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#claims-dash .seg').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render(b.dataset.h);
+  }));
+  render('all');
+  Charts.hbarChart(document.getElementById('proto-bar'), { rows: [
+    { label: 'Rules v1', value: 83.1 }, { label: 'Robust v2', value: 49.7 }, { label: 'Robust v2.1', value: 30.1 }
+  ], color: 'var(--series-1)', fmt: v => v + '%', max: 100 });
+  Charts.hbarChart(document.getElementById('proto-noise'), { rows: [
+    { label: 'Clean scans', value: 0.0 }, { label: 'Light noise', value: 32.4 }, { label: 'Heavy noise', value: 72.0 }
+  ], color: 'var(--series-1)', fmt: v => v + '%', max: 100 });
+  Charts.bindTableToggles();
+  Charts.bindToc();
+})();
+</script>
+</body></html>

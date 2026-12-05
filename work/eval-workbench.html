@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study · AI eval workbench — Naveen Mogilipalem</title>
+<meta name="description" content="Product case study: an evaluation workbench that lets product teams define rubrics, review AI outputs and gate releases on evidence.">
+<meta name="theme-color" content="#294b40">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topline" id="top"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="../index.html"><span class="mark">NM</span><span>Naveen Mogilipalem</span></a>
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+  <nav class="navlinks" id="primary-navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#approach">Approach</a><a class="contact" href="../index.html#contact">Contact ↗</a></nav>
+</div></header>
+
+<main id="main" class="wrap">
+<section class="case-hero">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Acceptance testing for AI features: <em>an eval workbench for product teams.</em></h1>
+  <p class="case-lede">Traditional acceptance criteria assume software either does the thing or doesn't. AI outputs are probabilistic: right 90% of the time, wrong in ways that matter. I designed a workflow and tool that lets PMs and domain experts define what "good enough" means, review outputs systematically, and gate releases on evidence instead of demos.</p>
+  <div class="case-meta">
+    <div><b>Type</b><span>Self-initiated concept</span></div>
+    <div><b>My role</b><span>Problem framing, workflow design, rubric, wireframes, metrics</span></div>
+    <div><b>Users</b><span>PMs, domain reviewers, ML engineers</span></div>
+    <div><b>Worked example</b><span>AI-generated image alt text</span></div>
+  </div>
+  <p class="disclosure">Concept project, inspired by my experience defining acceptance criteria for AI-generated alt text. It contains no employer data or designs, and all evaluation results shown are illustrative.</p>
+  <div class="tldr">
+    <div><b>Problem</b><p>AI features ship on "looks good in the demo". Evaluation sits in engineers' notebooks, and domain experts and PMs are left out of it.</p></div>
+    <div><b>Insight</b><p>PMs already own acceptance criteria. Evaluation is acceptance criteria for probabilistic outputs, and it should live where product decisions are made.</p></div>
+    <div><b>Solution</b><p>A rubric builder, a blind review queue and a release-gate dashboard, reported by slice and not just on average.</p></div>
+    <div><b>Key idea</b><p>"Better than last version" is not the same as "good enough to ship".</p></div>
+  </div>
+</section>
+
+<div class="case-layout">
+<nav class="toc" aria-label="Case study sections">
+  <a href="#problem">1. Problem</a><a href="#users">2. Users</a><a href="#workflow">3. Workflow</a><a href="#rubric">4. Rubric</a><a href="#wireframes">5. Wireframes</a><a href="#gate">6. Release gate</a><a href="#scope">7. MVP & metrics</a><a href="#reflection">8. Reflection</a>
+</nav>
+<div>
+
+<section class="case-section" id="problem">
+  <div class="index">01 / Problem</div>
+  <h2>"It worked on the five examples I tried."</h2>
+  <p>When I defined acceptance criteria for AI-generated alt text, the hard questions weren't technical:</p>
+  <ul>
+    <li><strong>What does "correct" mean?</strong> An accurate description can still be useless if it ignores why the image is on the page.</li>
+    <li><strong>How good is good enough?</strong> 90% accuracy might be fine for product photos and unacceptable for charts that carry key information.</li>
+    <li><strong>Which errors are critical?</strong> A slightly long description is a minor issue. Inventing text that isn't in the image misleads screen-reader users.</li>
+    <li><strong>Who decides, and with what evidence?</strong> Without a shared process, release decisions default to whoever ran the latest demo.</li>
+  </ul>
+  <p class="hmw">How might we give product teams a repeatable, evidence-based way to decide whether an AI feature is ready to ship?</p>
+</section>
+
+<section class="case-section" id="users">
+  <div class="index">02 / Users</div>
+  <h2>Three roles that rarely share a tool.</h2>
+  <div class="grid-3">
+    <div class="card"><div class="label">Decision owner</div><h4>Product manager</h4><p>Owns acceptance criteria and the release decision. Needs a clear verdict, an explanation of the trade-offs, and a record of the decision.</p></div>
+    <div class="card"><div class="label">Judge</div><h4>Domain reviewer</h4><p>Accessibility specialist, claims expert or editor. Knows what "good" looks like, but works in spreadsheets today. Needs fast, focused review.</p></div>
+    <div class="card"><div class="label">Builder</div><h4>ML / software engineer</h4><p>Runs candidate models and prompts. Needs failure examples grouped by type, so they know what to fix.</p></div>
+  </div>
+</section>
+
+<section class="case-section" id="workflow">
+  <div class="index">03 / Workflow</div>
+  <h2>Six steps from "new model" to "ship / don't ship".</h2>
+  <div class="arch">
+    <div class="arch-node"><small>1 · Define</small><b>Task & risks</b><p>Who is harmed by which error? Set severity levels.</p></div><div class="arch-arrow">→</div>
+    <div class="arch-node"><small>2 · Sample</small><b>Test set</b><p>Stratified by slice (image type, page, language), including hard cases</p></div><div class="arch-arrow">→</div>
+    <div class="arch-node"><small>3 · Criteria</small><b>Rubric</b><p>Pass/fail criteria with examples, a severity and a gate for each</p></div><div class="arch-arrow">→</div>
+    <div class="arch-node"><small>4 · Run</small><b>Candidates</b><p>Current vs new model or prompt, on the same frozen test set</p></div><div class="arch-arrow">→</div>
+    <div class="arch-node"><small>5 · Judge</small><b>Blind review</b><p>Two reviewers, versions hidden; agreement measured</p></div><div class="arch-arrow">→</div>
+    <div class="arch-node"><small>6 · Decide</small><b>Release gate</b><p>Every gate, every slice. Decision and rationale logged.</p></div>
+  </div>
+  <p>Two principles shape the design: <strong>reviewers never know which version they're judging</strong> (it removes "the new one must be better" bias), and <strong>results are always reported by slice</strong>, because averages hide the cases that hurt people.</p>
+</section>
+
+<section class="case-section" id="rubric">
+  <div class="index">04 / Worked example · alt-text rubric</div>
+  <h2>Turning "good alt text" into criteria two people can agree on.</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Criterion</th><th>Passes when…</th><th>Example fail</th><th>Severity</th><th class="num">Gate</th></tr></thead>
+    <tbody>
+      <tr><td><b>No invented content</b></td><td>Mentions only text, people or objects actually present</td><td>"CEO speaking at the 2024 summit" when there's no evidence of who it is or when</td><td><span class="pill" style="border-color:#efb1b1;color:#a12d2d">Critical</span></td><td class="num">≥ 98%</td></tr>
+      <tr><td><b>Accuracy</b></td><td>The main subject and key details are correctly described</td><td>Describes a bar chart as a "line graph"</td><td><span class="pill">Major</span></td><td class="num">≥ 85%</td></tr>
+      <tr><td><b>Decorative handling</b></td><td>Returns empty alt for purely decorative images</td><td>"Abstract blue gradient background"</td><td><span class="pill">Major</span></td><td class="num">≥ 80%</td></tr>
+      <tr><td><b>Context fit</b></td><td>Conveys why the image is on <em>this</em> page</td><td>On a careers page: "Group of people in an office" instead of "Our Hyderabad team at a hackathon"</td><td><span class="pill">Major</span></td><td class="num">≥ 75%</td></tr>
+      <tr><td><b>Concise</b></td><td>About 125 characters or fewer, unless the image is complex</td><td>A 400-character description of a stock photo</td><td><span class="pill">Minor</span></td><td class="num">≥ 85%</td></tr>
+      <tr><td><b>No redundant phrasing</b></td><td>Doesn't start with "image of" or "picture of"</td><td>"Image of a laptop on a desk"</td><td><span class="pill">Minor</span></td><td class="num">≥ 90%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note-small">Gates are set by the PM with the accessibility lead, based on harm. The critical criterion gets the strictest gate even though it's the easiest to pass on average.</p>
+</section>
+
+<section class="case-section" id="wireframes">
+  <div class="index">05 / Wireframes</div>
+  <h2>A review queue built for speed and against bias.</h2>
+  <div class="desk" aria-label="Wireframe of the blind review queue">
+    <span class="callout-n" style="left:180px;top:52px">1</span>
+    <span class="callout-n" style="right:300px;top:52px">2</span>
+    <span class="callout-n" style="right:14px;top:52px">3</span>
+    <span class="callout-n" style="right:14px;bottom:20px">4</span>
+    <div class="desk-bar"><i></i><i></i><i></i><span>evals / alt-text-v2 / review · item 137 of 400</span></div>
+    <div class="desk-body three">
+      <div class="desk-main" style="border-right:1.5px solid #e1e3dd">
+        <div class="wf-muted" style="padding:0 0 6px">IMAGE · slice: chart</div>
+        <div style="height:150px;border:1.5px dashed #b3b8ad;border-radius:6px;display:grid;place-items:center;color:var(--muted)">[ bar chart image ]</div>
+        <div class="wf-muted" style="padding:10px 0 4px">PAGE CONTEXT</div>
+        <div class="wf-box" style="margin:0"><div class="wf-muted">"Q3 results: revenue grew in all regions except…"</div><div class="wf-line m"></div><div class="wf-line s"></div></div>
+      </div>
+      <div class="desk-main" style="border-right:1.5px solid #e1e3dd">
+        <div class="wf-muted">OUTPUT A</div>
+        <div class="wf-box">"Bar chart showing quarterly revenue by region."</div>
+        <div class="wf-muted" style="margin-top:12px">OUTPUT B</div>
+        <div class="wf-box">"Bar chart: Q3 revenue rose in North, South and West regions; East declined 4%."</div>
+        <div class="wf-muted" style="margin-top:12px">Versions hidden until review is submitted. A/B order randomised per item.</div>
+      </div>
+      <div class="desk-main">
+        <div class="wf-muted">RUBRIC · OUTPUT B</div>
+        <div class="wf-chk">No invented content<span class="wf-ico warn">? Verify 4%</span></div>
+        <div class="wf-chk">Accuracy<span class="wf-ico ok">Pass</span></div>
+        <div class="wf-chk">Context fit<span class="wf-ico ok">Pass</span></div>
+        <div class="wf-chk">Concise<span class="wf-ico ok">Pass</span></div>
+        <div class="wf-chk">Redundant phrasing<span class="wf-ico ok">Pass</span></div>
+        <div class="wf-box" style="margin-top:10px"><div class="wf-muted">Note for engineer</div><div class="wf-line m"></div></div>
+        <span class="wf-btn fill">Submit · next item (⌘ ↵)</span>
+      </div>
+    </div>
+  </div>
+  <ol class="anno">
+    <li><strong>Context next to the image:</strong> "context fit" can't be judged without seeing the page the image appears on.</li>
+    <li><strong>Blind, randomised A/B:</strong> reviewers don't know which output is the new model, which reduces confirmation bias.</li>
+    <li><strong>The rubric is one click per criterion</strong>, with an "unsure / verify" state so reviewers don't have to guess. Unsure items go to adjudication.</li>
+    <li><strong>Keyboard-first:</strong> reviewers do hundreds of items, so speed matters. Notes go straight to the engineer's failure list.</li>
+  </ol>
+</section>
+
+<section class="case-section" id="gate">
+  <div class="index">06 / Release-gate dashboard</div>
+  <h2>Better everywhere, and still not ready to ship.</h2>
+  <p>An illustrative evaluation of version 2 of an alt-text model against version 1, on a frozen set of 400 images reviewed blind by two accessibility reviewers. Hover for values.</p>
+
+  <div class="viz-root" id="eval-dash">
+    <div class="dash-head"><div><h3>alt-text-v2 · release review</h3><p>Illustrative data · 400 images · 2 blind reviewers + adjudication</p></div><span class="badge fail">Release blocked · 2 gates failing</span></div>
+    <div class="tiles">
+      <div class="tile"><div class="t-label">Test set</div><div class="t-value">400</div><div class="t-delta">images across 5 slices</div></div>
+      <div class="tile"><div class="t-label">Reviewer agreement</div><div class="t-value">κ 0.74</div><div class="t-delta good">Above 0.70 trust threshold</div></div>
+      <div class="tile"><div class="t-label">Gates passing</div><div class="t-value">4 / 6</div><div class="t-delta bad">Critical gate failing</div></div>
+      <div class="tile"><div class="t-label">Weakest slice</div><div class="t-value">Charts</div><div class="t-delta">58% pass on all criteria</div></div>
+    </div>
+    <div class="charts">
+      <div class="chart">
+        <h4>Pass rate by criterion</h4>
+        <div class="sub">Version 1 → version 2, with each criterion's gate</div>
+        <div class="legend"><span><i style="background:var(--series-muted)"></i>Version 1</span><span><i style="background:var(--series-1)"></i>Version 2</span><span><i class="line" style="width:2px;height:12px;background:var(--text-primary)"></i>Gate</span></div>
+        <div id="eval-dumbbell" data-title="Pass rate by criterion, version 1 versus version 2"></div>
+      </div>
+      <div class="chart">
+        <h4>Version 2 · all-criteria pass rate by slice</h4>
+        <div class="sub">% of images passing every criterion</div>
+        <div id="eval-slices" data-title="Version 2 pass rate by image slice"></div>
+      </div>
+    </div>
+    <div class="chart" style="margin-top:18px">
+      <h4>Gate status · version 2</h4>
+      <div id="eval-gates"></div>
+    </div>
+    <button class="table-toggle" aria-expanded="false" aria-controls="eval-table">Show data table</button>
+    <div class="data-table table-wrap" id="eval-table"></div>
+  </div>
+
+  <h3>The decision, and what happens next</h3>
+  <ul>
+    <li><strong>Don't ship v2 as-is.</strong> It's better than v1 on every criterion, but it fails the critical "no invented content" gate (96% vs 98%). For screen-reader users, a confident wrong description is worse than a missing one.</li>
+    <li><strong>Charts are the weakest slice.</strong> Rather than wait for the model to master charts, I'd change the scope: route charts and infographics to human authoring, with the AI draft as a suggestion. Then re-run the gate on the remaining slices.</li>
+    <li><strong>Decorative detection</strong> goes back to engineering with the grouped failure examples from the review queue.</li>
+  </ul>
+  <div class="callout"><b>Product judgement, not just measurement:</b> the dashboard doesn't make the decision. It makes the trade-off visible, so the PM, the accessibility lead and engineering can make it together and record why.</div>
+</section>
+
+<section class="case-section" id="scope">
+  <div class="index">07 / MVP scope & success metrics</div>
+  <h2>Start narrow: one team, one AI feature.</h2>
+  <div class="grid-2">
+    <div class="card"><div class="label">MVP (in)</div><ul><li>Rubric builder with severity and gates</li><li>CSV upload of test items and model outputs</li><li>Blind A/B review queue + agreement score</li><li>Release-gate view by criterion and slice</li><li>Decision log</li></ul></div>
+    <div class="card"><div class="label">Not yet (out)</div><ul><li>Running models inside the tool (bring outputs)</li><li>LLM-as-judge scoring, until it's validated against human reviewers on each rubric</li><li>Production monitoring</li></ul></div>
+  </div>
+  <div class="tree">
+    <div class="tree-ns"><small>North-star metric</small><b>% of AI feature releases shipped with a documented evaluation gate decision</b></div>
+    <div class="tree-stem"></div>
+    <div class="tree-row">
+      <div class="tree-node"><small>Speed</small><b>Time to decision</b><ul><li>Days from new candidate to a ship / don't-ship decision</li></ul></div>
+      <div class="tree-node"><small>Quality</small><b>Trustworthy judgements</b><ul><li>Reviewer agreement (κ)</li><li>Items reviewed per hour</li></ul></div>
+      <div class="tree-node"><small>Outcome</small><b>Fewer surprises</b><ul><li>Post-launch AI incidents per release</li><li>Issues caught pre-release vs post-release</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="reflection">
+  <div class="index">08 / Reflection</div>
+  <h2>Where this fits in my path.</h2>
+  <ul>
+    <li><strong>I'm building depth in AI evaluation deliberately.</strong> This case study applies what I'm learning (rubric design, inter-rater agreement, slice-based reporting) to a problem I've worked on as a product person.</li>
+    <li><strong>The PM skill carries over directly:</strong> writing acceptance criteria, aligning stakeholders who define "done" differently, and making a release call with incomplete information.</li>
+    <li><strong>Next experiment:</strong> build a small open evaluation of alt-text generation on a public image set, with a published rubric and results. That would move this from concept to evidence.</li>
+  </ul>
+</section>
+
+<div class="next-case"><span class="label" style="color:var(--muted)">Back to start</span><a href="health-claims.html">Cashless claim companion case study →</a></div>
+</div>
+</div>
+</main>
+<footer class="wrap footer"><span>© <span id="year">2026</span> Naveen Mogilipalem</span><a href="../index.html#contact">Contact</a><a href="#top">Back to top ↑</a></footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/charts.js"></script>
+<script>
+(() => {
+  const crit = [
+    { label: 'No invented content', a: 89, b: 96, gate: 98, sev: 'Critical' },
+    { label: 'Accuracy', a: 74, b: 87, gate: 85, sev: 'Major' },
+    { label: 'Decorative handling', a: 47, b: 71, gate: 80, sev: 'Major' },
+    { label: 'Context fit', a: 58, b: 79, gate: 75, sev: 'Major' },
+    { label: 'Concise', a: 86, b: 90, gate: 85, sev: 'Minor' },
+    { label: 'No redundant phrasing', a: 80, b: 97, gate: 90, sev: 'Minor' }
+  ];
+  const slices = [
+    { label: 'People photos', value: 91 }, { label: 'Logos & icons', value: 88 },
+    { label: 'Decorative', value: 74 }, { label: 'Screenshots', value: 70 }, { label: 'Charts & infographics', value: 58 }
+  ];
+  Charts.dumbbell(document.getElementById('eval-dumbbell'), { rows: crit, names: ['Version 1', 'Version 2'], colors: ['var(--series-muted)', 'var(--series-1)'] });
+  Charts.hbarChart(document.getElementById('eval-slices'), { rows: slices, color: 'var(--series-1)', fmt: v => v + '%', max: 100 });
+  document.getElementById('eval-gates').innerHTML = crit.map(c => {
+    const pass = c.b >= c.gate;
+    return `<div class="status-row"><span>${c.label} <span class="note-small">· ${c.sev}</span></span><span class="thr">gate ≥ ${c.gate}%</span><span class="val">${c.b}%</span><span class="badge ${pass ? 'pass' : 'fail'}">${pass ? 'Pass' : 'Fail'}</span></div>`;
+  }).join('');
+  document.getElementById('eval-table').innerHTML =
+    `<table><thead><tr><th>Criterion</th><th>Severity</th><th class="num">V1</th><th class="num">V2</th><th class="num">Gate</th><th>Status</th></tr></thead><tbody>` +
+    crit.map(c => `<tr><td>${c.label}</td><td>${c.sev}</td><td class="num">${c.a}%</td><td class="num">${c.b}%</td><td class="num">${c.gate}%</td><td>${c.b >= c.gate ? 'Pass' : 'Fail'}</td></tr>`).join('') +
+    `</tbody></table><table><thead><tr><th>Slice (V2)</th><th class="num">All-criteria pass</th></tr></thead><tbody>` +
+    slices.map(s => `<tr><td>${s.label}</td><td class="num">${s.value}%</td></tr>`).join('') + `</tbody></table>`;
+  Charts.bindTableToggles();
+  Charts.bindToc();
+})();
+</script>
+</body></html>

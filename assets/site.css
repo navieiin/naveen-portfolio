@@ -122,6 +122,23 @@ header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .chips span{font-size:12px;border:1px solid var(--line);padding:3px 9px;color:var(--ink2);background:var(--paper)}
 
+.role-lead{color:var(--ink2);margin:0 0 14px;font-size:15.5px}
+.impact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.impact span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;background:var(--green2);color:var(--green)}
+details.more{margin-top:16px;border-top:1px solid var(--line2);padding-top:12px}
+details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--green);list-style:none;display:inline-flex;align-items:center;gap:8px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-family:var(--mono);font-size:15px}
+details.more[open] summary::after{content:"\2212"}
+details.more p{color:var(--ink2);font-size:15px;margin:12px 0 0;max-width:760px}
+.case-studies{margin-top:26px}
+.case-studies h4{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);font-weight:500;margin:0 0 12px}
+.case-study{background:var(--white);border:1px solid var(--line);padding:22px 24px;margin-top:12px}
+.case-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case-study h5{font:500 21px var(--serif);margin:6px 0 10px}
+.case-study p{font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.note{border-left:2px solid var(--rust);padding:2px 0 2px 20px;color:var(--green);font:500 20px/1.45 var(--serif);margin:6px 0}
+
 /* ============ Process ============ */
 .process{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);background:var(--white)}
 .step{padding:24px 20px;border-left:1px solid var(--line)}

@@ -20,6 +20,16 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>.
 
+## CV
+
+`resume.html` is the source for the one-page CV. To regenerate the PDF after editing:
+
+```
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf=assets\Naveen-Mogilipalem-CV.pdf resume.html
+```
+
+Check it is still one page. The phone number is intentionally left off the public CV.
+
 ## Content rules
 
 - Concept projects are labelled "Concept · Self-initiated"; dashboard data in them is labelled illustrative.
@@ -28,7 +38,6 @@ Then open <http://localhost:8000>.
 
 ## To do
 
-- Add CV PDF to `assets/` and uncomment the "Download CV" button in `index.html`
 - Add a photo to the About section and an `og:image` for link previews
 - Add a screenshot of the procurement dashboard to `work/procurement-pipeline.html`
 - Add education dates

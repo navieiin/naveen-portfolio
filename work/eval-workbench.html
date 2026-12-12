@@ -12,6 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/case.css">
+<script>if (window.self !== window.top) { document.documentElement.classList.add('embedded'); document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href*="index.html"]').forEach(a => a.target = '_top')); }</script>
+<style>html.embedded .topline, html.embedded header, html.embedded .back, html.embedded footer { display: none; }</style>
+<script>if (window.self !== window.top) addEventListener('keydown', e => { if (e.key === 'Escape') { const d = parent.document.querySelector('dialog.peek[open]'); if (d) d.close(); } });</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -19,12 +22,12 @@
 <header><div class="wrap nav">
   <a class="brand" href="../index.html"><span class="mark">NM</span><span>Naveen Mogilipalem</span></a>
   <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
-  <nav class="navlinks" id="primary-navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#approach">Approach</a><a class="contact" href="../index.html#contact">Contact ↗</a></nav>
+  <nav class="navlinks" id="primary-navigation"><a href="../index.html#case-studies">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#approach">Approach</a><a class="contact" href="../index.html#contact">Contact ↗</a></nav>
 </div></header>
 
 <main id="main" class="wrap">
 <section class="case-hero">
-  <a class="back" href="../index.html#work">← All work</a>
+  <a class="back" href="../index.html#case-studies">← All work</a>
   <h1>Acceptance testing for AI features: <em>an eval workbench for product teams.</em></h1>
   <p class="case-lede">Traditional acceptance criteria assume software either does the thing or doesn't. AI outputs are probabilistic: right 90% of the time, wrong in ways that matter. I designed a workflow and tool that lets PMs and domain experts define what "good enough" means, review outputs systematically, and gate releases on evidence instead of demos.</p>
   <div class="case-meta">

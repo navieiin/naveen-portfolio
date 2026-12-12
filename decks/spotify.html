@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify capstone: Podcast Chapters &amp; Previews — Naveen Mogilipalem</title>
+<link rel="stylesheet" href="deck.css">
+<style>:root { --accent: #2f7d5b; --accent-soft: #e4f1ea; }</style>
+<script>if (window.self !== window.top) addEventListener('keydown', e => { if (e.key === 'Escape') { const d = parent.document.querySelector('dialog.peek[open]'); if (d) d.close(); } });</script>
+</head>
+<body>
+<main class="deck">
+
+<!-- 1 -->
+<section class="slide dark"><div class="s">
+  <div class="icon" aria-hidden="true">🎧</div>
+  <div class="kicker">Capstone project · self-initiated</div>
+  <h1>Spotify: Podcast Chapters &amp; Previews</h1>
+  <div class="sub">Helping listeners decide in seconds whether a long episode is worth their time, and jump straight to the part they want.</div>
+  <div class="by">Naveen Mogilipalem · Product Manager</div>
+  <div class="foot"><span>Not affiliated with Spotify. Personas are imagined and numbers are my assumptions.</span><span>1 / 14</span></div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide"><div class="s">
+  <div class="kicker">The problem</div>
+  <h2>You can skim an article. You can't skim a two-hour podcast.</h2>
+  <div class="cols wide-left">
+    <div>
+      <p>Before pressing play, a listener sees a title, cover art and a description that's often a list of sponsor links. They can't tell whether the episode covers what they want, or <strong>where</strong> in the episode it is.</p>
+      <p>So they either gamble an hour on a guess, or skip it.</p>
+      <p>Creator-made chapters fix this, but most creators don't have time to write timestamps.</p>
+    </div>
+    <div class="box accent">
+      <h3>Problem statement</h3>
+      <p style="margin:0">Long podcast episodes give listeners no way to judge or navigate the content before committing their time, so good episodes get skipped or abandoned.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>2 / 14</span></div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Is it worth solving?</div>
+  <h2>Why this matters to listeners and to Spotify</h2>
+  <div class="cols c3">
+    <div class="box"><h3>💬 Listeners ask for it</h3><p>Comment threads keep asking "what minute does the part about X start?", and fans post timestamps for everyone else.</p></div>
+    <div class="box"><h3>⏱️ Lost listening</h3><p>An episode skipped or dropped in the first few minutes is lost listening time and a lost chance to build a habit with that show.</p></div>
+    <div class="box"><h3>🎯 Fits the strategy</h3><p>Better discovery for smaller creators, more finished episodes, more follows, and more time in the episode, ad breaks included.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:2cqw">Before building: check skip-forward rates on long episodes, early drop-off, how many episodes already have creator chapters, and exactly what chapter support exists today, so this builds on it.</p>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>3 / 14</span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Users</div>
+  <h2>Who feels this most?</h2>
+  <div class="cols wide-left">
+    <ul>
+      <li><strong>Long-form interview listeners:</strong> 1–3 hour episodes; care about some guests or topics far more than others.</li>
+      <li><strong>People trying a new show:</strong> decide in the first minute whether to stay.</li>
+      <li><strong>Learners (business, tech, health):</strong> want one specific idea and often go back to it.</li>
+      <li><strong>Commuters:</strong> listen in 20–30 minute pieces.</li>
+      <li><strong>Fiction and story listeners:</strong> listen start to finish; chapters could spoil the story.</li>
+    </ul>
+    <div class="box accent">
+      <h3>Who I'd start with</h3>
+      <p><strong>Long-form interview and discussion shows, in English first.</strong></p>
+      <ul><li>The pain is sharpest here</li><li>Topic changes are clear, so easier for a model</li><li>Nothing to spoil, unlike fiction</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>4 / 14</span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Personas</div>
+  <h2>One listener, one creator</h2>
+  <div class="cols">
+    <div class="box">
+      <div class="persona"><div class="pic" aria-hidden="true">👨🏽‍💻</div><div>
+        <h3>Arjun, the Commute Listener</h3><div class="meta">31 · software engineer, Pune · 40-minute commute</div>
+        <p><strong>Wants:</strong> practical ideas from founders he follows, found fast.</p>
+        <p style="margin:0"><strong>Pain:</strong> a 2.5-hour interview, and he only cares about hiring the first ten engineers. He scrubs for five minutes, gives up, never comes back.</p>
+      </div></div>
+    </div>
+    <div class="box">
+      <div class="persona"><div class="pic" aria-hidden="true">🎙️</div><div>
+        <h3>Meera, the Solo Podcaster</h3><div class="meta">38 · runs a weekly show from Chennai, no editor</div>
+        <p><strong>Wants:</strong> old episodes to keep finding new listeners, and the final say on anything under her show's name.</p>
+        <p style="margin:0"><strong>Pain:</strong> timestamps are the step she always skips. She doesn't want an AI putting words in her guest's mouth.</p>
+      </div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>5 / 14</span></div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Solution</div>
+  <h2>AI-drafted chapters and a 30-second preview, with the creator in control</h2>
+  <div class="cols c3">
+    <div class="box accent"><h3>📑 Chapters</h3><p>Every long episode gets chapters with clear titles and lengths. Tap to jump. An "auto-generated" label shows what the AI made.</p></div>
+    <div class="box accent"><h3>▶️ Preview</h3><p>A 30-second clip made from the episode's own audio, so you can judge the guest and the tone before committing.</p></div>
+    <div class="box accent"><h3>✍️ Creator control</h3><p>Creators see drafts first, can edit or reject them, and their own chapters always win. They can switch it off per show.</p></div>
+  </div>
+  <p style="margin-top:2.4cqw">The review window is a time limit, not a blocker: if the creator does nothing within ~48 hours, chapters that pass automatic checks go live with the "auto-generated" label.</p>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>6 / 14</span></div>
+</div></section>
+
+<!-- 7 -->
+<section class="slide"><div class="s">
+  <div class="kicker">User stories</div>
+  <h2>What listeners and creators need</h2>
+  <div class="cols">
+    <div>
+      <p><span class="pill">Listener</span></p>
+      <ul>
+        <li>See chapters before I press play, to decide if it's worth my time</li>
+        <li>Tap a chapter to jump straight to it</li>
+        <li>See how long each chapter is, to fit my commute</li>
+        <li>Hear a short preview to judge the guest and tone</li>
+        <li>Know which chapters were made by AI</li>
+        <li>Report a wrong chapter or summary</li>
+      </ul>
+    </div>
+    <div>
+      <p><span class="pill">Creator</span></p>
+      <ul>
+        <li>See draft chapters before they go live, so I can edit or reject them</li>
+        <li>My own chapters always win over AI ones</li>
+        <li>Switch AI chapters off for my show</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>7 / 14</span></div>
+</div></section>
+
+<!-- 8 -->
+<section class="slide"><div class="s">
+  <div class="kicker">How it works</div>
+  <h2>From published episode to chapters a listener can trust</h2>
+  <div class="flow">
+    <span class="n">Episode published</span><span class="a">→</span>
+    <span class="n">Transcribe + find topic changes</span><span class="a">→</span>
+    <span class="n key">Draft chapters, summaries, preview</span><span class="a">→</span>
+    <span class="n key">Creator review window</span><span class="a">→</span>
+    <span class="n">Automatic checks</span><span class="a">→</span>
+    <span class="n">Listener sees chapters</span><span class="a">→</span>
+    <span class="n">Reports → review queue</span>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>Guardrails in the flow</h3><ul><li>Creator chapters always override AI ones</li><li>Failing automatic checks = not published</li><li>Fiction and story shows excluded in v1</li></ul></div>
+    <div class="box"><h3>Feedback loop</h3><ul><li>Listeners can report a wrong chapter</li><li>Reports go to a review queue</li><li>Patterns feed back into the model checks</li></ul></div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>8 / 14</span></div>
+</div></section>
+
+<!-- 9 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Wireframes</div>
+  <h2>Three screens</h2>
+  <div class="wires">
+    <div><div class="wire"><div class="notch"></div>
+      <div class="t">Episode page</div>
+      <div class="b"><b>The Founder Hour · Ep 212</b><br>2 h 31 min</div>
+      <div class="b">▶ 30-second preview</div>
+      <div class="b"><b>7 chapters</b> · auto-generated</div>
+      <div class="btn">Play episode</div>
+    </div><div class="wire-cap">1 · Decide before you play</div></div>
+    <div><div class="wire"><div class="notch"></div>
+      <div class="t">Chapters</div>
+      <div class="row"><span class="dot on"></span>00:00 Intro · 4 min</div>
+      <div class="row"><span class="dot on"></span>04:10 Early career · 22 min</div>
+      <div class="row"><span class="dot"></span><b>26:30 Hiring the first 10 engineers · 31 min</b></div>
+      <div class="row"><span class="dot"></span>57:40 Fundraising · 40 min</div>
+      <div class="b">Something wrong? <b>Report</b></div>
+    </div><div class="wire-cap">2 · Jump to the part you want</div></div>
+    <div><div class="wire"><div class="notch"></div>
+      <div class="t">Creator: review drafts</div>
+      <div class="b">7 draft chapters for Ep 212<br>Go live automatically in <b>41 h</b></div>
+      <div class="b">✎ Edit titles · ✕ Remove</div>
+      <div class="b">Setting: <b>Always review first</b></div>
+      <div class="btn">Approve chapters</div>
+    </div><div class="wire-cap">3 · Creator stays in control</div></div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>9 / 14</span></div>
+</div></section>
+
+<!-- 10 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Success metrics</div>
+  <h2>How I'd know it's working</h2>
+  <div>
+    <div class="metric"><div class="k">North star</div><div><strong>Minutes listened per episode start</strong> on episodes over 45 minutes, against a group without chapters. Aim: about 10% more.</div></div>
+    <div class="metric"><div class="k">Coverage</div><div>Share of long episodes with chapters. If ~20% today, aim for 70%.</div></div>
+    <div class="metric"><div class="k">Usage</div><div>Chapter taps per episode start; preview plays that turn into full plays.</div></div>
+    <div class="metric"><div class="k warn">Guardrails</div><div>Under 1% of summaries flagged as wrong · under 5% of creators switch it off · ad completion on chaptered episodes doesn't drop.</div></div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>10 / 14</span></div>
+</div></section>
+
+<!-- 11 -->
+<section class="slide"><div class="s">
+  <div class="kicker">AI quality</div>
+  <h2>Deciding what "good enough" means before launch</h2>
+  <div class="cols wide-left">
+    <div>
+      <ul>
+        <li><strong>Right place:</strong> chapters start within 15 seconds of where a person would put them</li>
+        <li><strong>Only what was said:</strong> nothing invented, nothing put in the wrong speaker's mouth</li>
+        <li><strong>Useful titles:</strong> "Intro" or "Discussion" doesn't count</li>
+        <li><strong>Careful with health and money:</strong> a guest's opinion mustn't read as advice</li>
+      </ul>
+      <p class="small muted">Test set: ~300 episodes across genres, lengths, speakers and accents, marked by two reviewers. After launch: weekly random sample plus every reported episode.</p>
+    </div>
+    <div class="box accent">
+      <h3>🚦 Launch bar</h3>
+      <ul><li>≤ 1 in 100 summaries contain something not said</li><li>≥ 85% of chapters start within 15 s</li><li>Most titles rated useful</li></ul>
+      <p class="small" style="margin:1cqw 0 0"><strong>Rollback:</strong> above 2 in 100 after launch → switch summaries off, keep titles only.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>11 / 14</span></div>
+</div></section>
+
+<!-- 12 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Go-to-market</div>
+  <h2>Start small, prove it, then widen</h2>
+  <div class="cols c3">
+    <div class="box"><h3>Phase 1 · Test</h3><p>Chapter <strong>titles only</strong> on a small set of long-form shows whose creators opt in, against similar shows without. Cheapest, lowest AI risk.</p></div>
+    <div class="box"><h3>Phase 2 · Expand</h3><p>Add summaries and previews if listening goes up and the launch bar holds. Open to all English interview shows.</p></div>
+    <div class="box"><h3>Phase 3 · Scale</h3><p>More languages, starting with Hindi; creator analytics showing which chapters people replay.</p></div>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>12 / 14</span></div>
+</div></section>
+
+<!-- 13 -->
+<section class="slide"><div class="s">
+  <div class="kicker">Risks</div>
+  <h2>What could go wrong, and what I'd do about it</h2>
+  <div class="cols">
+    <ul>
+      <li><strong>Wrong summaries hurt creators' trust.</strong> Strict launch bar, creator review window, quick reporting, rollback rule.</li>
+      <li><strong>People skip the ads.</strong> Watch ad completion as a guardrail; keep ad breaks out of chapter boundaries.</li>
+    </ul>
+    <ul>
+      <li><strong>Creators feel overridden.</strong> Their chapters always win; one-click opt-out.</li>
+      <li><strong>Overlap with what exists.</strong> Map today's chapter features first and build on them.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Spotify capstone · Naveen Mogilipalem</span><span>13 / 14</span></div>
+</div></section>
+
+<!-- 14 -->
+<section class="slide dark"><div class="s">
+  <div class="kicker">Summary</div>
+  <h1>Make long episodes easy to judge and easy to navigate</h1>
+  <div class="sub">AI-drafted chapters and previews, a creator who stays in control, and a quality bar set before launch.</div>
+  <div class="by">Naveen Mogilipalem · naveenmogilipalem@gmail.com · linkedin.com/in/naveen-mog</div>
+  <div class="foot"><span>Spotify capstone · self-initiated</span><span>14 / 14</span></div>
+</div></section>
+
+</main>
+</body>
+</html>

@@ -4,13 +4,23 @@ Static portfolio site (HTML, CSS, vanilla JS). No build step, no dependencies. W
 
 ## Structure
 
-- `index.html` — homepage: positioning, proof metrics, selected work, experience, approach, learning, about, contact
-- `work/health-claims.html` — flagship concept case study (journey map, RICE, wireframes, AI eval plan, metric tree, interactive dashboard)
-- `work/procurement-pipeline.html` — built case study (EU TED procurement pipeline; numbers taken from that repo's README)
-- `work/eval-workbench.html` — AI evaluation concept case study (rubric, review-queue wireframe, release-gate dashboard)
-- `assets/site.css` — shared styles; `assets/case.css` — case study, wireframe and dashboard styles
-- `assets/charts.js` — small SVG chart helpers (line, bar, dumbbell) with tooltips and data-table fallback
-- `assets/site.js` — mobile navigation, footer year
+- `index.html` — single Notion-style page: intro, contacts, key numbers, experience + tools, education, galleries (Shipped at work, Case studies, Projects, Product sense), how I work, about, contact. Projects and product-sense pieces open as pop-ups ("peek" dialogs) inside this page.
+- `assets/notion.css` — homepage and pop-up styles; `assets/peek.js` — pop-up behaviour (open/close, shareable `#p-…` links, case studies and decks in an iframe pop-up)
+- `work/health-claims.html`, `work/eval-workbench.html` — in-depth case studies (styled by `assets/site.css` + `assets/case.css`, charts in `assets/charts.js`); they hide their own header and footer when shown inside a pop-up
+- `decks/spotify.html`, `decks/miro.html` — capstone slide decks (`decks/deck.css`), plus PDF versions
+- `resume.html` + `assets/Naveen-Mogilipalem-CV.pdf` — the public CV (no phone number)
+
+## CV
+
+The CV is generated, not hand-edited. Edit `career/ats/build_cv.py` (outside this repo) and run `python build_cv.py`. It rebuilds the job-portal CV (docx/pdf/txt, with phone) and this site's `resume.html` + PDF (without phone).
+
+## Decks
+
+After editing a deck, regenerate its PDF with headless Chrome:
+
+```
+chrome --headless=new --no-pdf-header-footer --print-to-pdf=decks/Naveen-Mogilipalem-Spotify-Capstone.pdf decks/spotify.html
+```
 
 ## Preview locally
 
@@ -18,27 +28,13 @@ Static portfolio site (HTML, CSS, vanilla JS). No build step, no dependencies. W
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
-
-## CV
-
-`resume.html` is the source for the one-page CV. To regenerate the PDF after editing:
-
-```
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --no-pdf-header-footer --print-to-pdf=assets\Naveen-Mogilipalem-CV.pdf resume.html
-```
-
-Check it is still one page. The phone number is intentionally left off the public CV.
-
 ## Content rules
 
-- Concept projects are labelled "Concept · Self-initiated"; dashboard data in them is labelled illustrative.
+- Self-initiated work is labelled as such; personas are imagined and numbers in projects are assumptions.
 - Employer work is summarised at résumé level only — no proprietary screens or data.
-- When concept assumptions are validated (e.g. real interviews), replace the persona/assumption text with findings.
+- The phone number never goes on the public site.
 
 ## To do
 
-- Add a photo to the About section and an `og:image` for link previews
-- Add a screenshot of the procurement dashboard to `work/procurement-pipeline.html`
+- Add a photo as `assets/photo.jpg` (replaces the "NM" circle) and an `og:image` for link previews
 - Add education dates
-- For EU applications: consider self-hosting fonts instead of Google Fonts (GDPR)
